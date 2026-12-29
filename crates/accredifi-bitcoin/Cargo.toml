@@ -8,6 +8,9 @@ license.workspace = true
 repository.workspace = true
 homepage.workspace = true
 authors.workspace = true
+readme = "README.md"
+keywords = ["bitcoin", "bip322", "bip32", "signature", "verification"]
+categories = ["authentication", "cryptography", "cryptography::cryptocurrencies"]
 
 [dependencies]
 bitcoin.workspace = true

@@ -8,6 +8,9 @@ license.workspace = true
 repository.workspace = true
 homepage.workspace = true
 authors.workspace = true
+readme = "README.md"
+keywords = ["bitcoin", "ethereum", "signature", "verification", "wallet"]
+categories = ["authentication", "cryptography", "cryptography::cryptocurrencies"]
 
 [dependencies]
 accredifi-bitcoin.workspace = true

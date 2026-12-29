@@ -259,7 +259,7 @@ fn rejects_pof_p2wsh_legacy_taproot_and_bip322_multisig() {
 
     // Published multisig and Taproot script-path vectors must be rejected.
     let generated: GeneratedFile = serde_json::from_str(include_str!(
-        "../../../test-vectors/bip322-generated-test-vectors.json"
+        "../test-vectors/bip322-generated-test-vectors.json"
     ))
     .unwrap();
     let mut tested_p2sh_multisig = 0usize;
@@ -319,7 +319,7 @@ fn rejects_bip322_trailing_bytes_and_empty_scriptsig_p2sh_p2wpkh() {
     // 2. Trailing garbage appended to a valid BIP-322 full P2SH-P2WPKH proof must fail,
     //    and clearing script_sig to empty must also fail (consensus violation).
     let generated: GeneratedFile = serde_json::from_str(include_str!(
-        "../../../test-vectors/bip322-generated-test-vectors.json"
+        "../test-vectors/bip322-generated-test-vectors.json"
     ))
     .unwrap();
     let p2sh_vec = generated
