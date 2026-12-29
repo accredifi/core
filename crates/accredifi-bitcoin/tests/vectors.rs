@@ -198,7 +198,7 @@ fn electrum_legacy_p2pkh_vector() {
 #[test]
 fn bip322_published_simple_and_full_vectors_and_timelocks() {
     let basic: VectorFile = serde_json::from_str(include_str!(
-        "../../../test-vectors/bip322-basic-test-vectors.json"
+        "../test-vectors/bip322-basic-test-vectors.json"
     ))
     .unwrap();
     for vector in basic.simple {
@@ -215,7 +215,7 @@ fn bip322_published_simple_and_full_vectors_and_timelocks() {
     }
 
     let generated: VectorFile = serde_json::from_str(include_str!(
-        "../../../test-vectors/bip322-generated-test-vectors.json"
+        "../test-vectors/bip322-generated-test-vectors.json"
     ))
     .unwrap();
     for vector in generated.simple {

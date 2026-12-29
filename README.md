@@ -6,6 +6,23 @@ The library is independently usable. Callers supply addresses, keys, signatures,
 
 The same verification engine can run in native Rust, WebAssembly, and AWS Lambda. The Lambda crate is an execution adapter over Core, not a second verifier.
 
+## Install
+
+Native Rust applications should depend on `accredifi-core`:
+
+```toml
+[dependencies]
+accredifi-core = "0.1.0"
+```
+
+```bash
+cargo add accredifi-core
+```
+
+`accredifi-core` re-exports the Bitcoin and Ethereum APIs and adds challenge helpers. Chain-specific applications can depend on `accredifi-bitcoin` or `accredifi-ethereum` directly.
+
+The documented MSRV is 1.85. API documentation is published on [docs.rs/accredifi-core](https://docs.rs/accredifi-core).
+
 ## What this release does
 
 - Parse Bitcoin addresses for an explicit network, with checksum and script-type classification
@@ -35,13 +52,13 @@ A valid signature proves control of one address for one message. It does not pro
 
 ## Crates
 
-| Crate | Role |
-| --- | --- |
-| `accredifi-bitcoin` | Bitcoin addresses, extended public keys, derivation, signatures, membership |
-| `accredifi-ethereum` | Ethereum EIP-55 address validation and EIP-191 `personal_sign` verification |
-| `accredifi-core` | Facade plus challenge primitives |
-| `accredifi-wasm` | `wasm-bindgen` bindings that return JSON envelopes |
-| `accredifi-lambda` | Stateless AWS Lambda adapter for direct IAM-authenticated invocation |
+| Crate | Role | Distribution |
+| --- | --- | --- |
+| [`accredifi-bitcoin`](crates/accredifi-bitcoin) | Bitcoin addresses, extended public keys, derivation, signatures, membership | crates.io |
+| [`accredifi-ethereum`](crates/accredifi-ethereum) | Ethereum EIP-55 address validation and EIP-191 `personal_sign` verification | crates.io |
+| [`accredifi-core`](crates/accredifi-core) | Facade plus challenge primitives | crates.io |
+| `accredifi-wasm` | `wasm-bindgen` bindings that return JSON envelopes | this repository |
+| `accredifi-lambda` | Stateless AWS Lambda adapter for direct IAM-authenticated invocation | GitHub Releases |
 
 ## Example
 
@@ -111,10 +128,13 @@ cargo test --workspace
 cargo doc --workspace --no-deps
 ```
 
-The documented MSRV is 1.85. The workspace uses edition 2024.
+The workspace uses edition 2024.
 
 ## Documentation
 
+- [docs.rs/accredifi-core](https://docs.rs/accredifi-core)
+- [docs.rs/accredifi-bitcoin](https://docs.rs/accredifi-bitcoin)
+- [docs.rs/accredifi-ethereum](https://docs.rs/accredifi-ethereum)
 - [Architecture](docs/architecture.md)
 - [Threat model](docs/threat-model.md)
 - [Privacy](docs/privacy.md)

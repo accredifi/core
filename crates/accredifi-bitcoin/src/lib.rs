@@ -1,6 +1,19 @@
 //! Bitcoin address parsing, public derivation, and signature verification.
 //!
 //! This crate does not sign messages, store keys, or make network requests.
+//!
+//! # Examples
+//!
+//! ```
+//! use accredifi_bitcoin::{Address, AddressType, Network};
+//!
+//! let address = Address::parse(
+//!     "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+//!     Network::Bitcoin,
+//! )?;
+//! assert_eq!(address.address_type(), AddressType::P2wpkh);
+//! # Ok::<(), accredifi_bitcoin::Error>(())
+//! ```
 
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]

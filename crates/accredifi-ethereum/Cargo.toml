@@ -8,6 +8,9 @@ license.workspace = true
 repository.workspace = true
 homepage.workspace = true
 authors.workspace = true
+readme = "README.md"
+keywords = ["ethereum", "eip191", "eip55", "signature", "verification"]
+categories = ["authentication", "cryptography", "cryptography::cryptocurrencies"]
 
 [dependencies]
 hex.workspace = true
